@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerSpace — Jelajahi Potensi & Rencanakan Masa Depanmu</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk kesan friendly, youthful, dan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        babyBlue: '#A8D8F0',
+                        butterYellow: '#FFF1B8',
+                        softWhite: '#FFFEFA',
+                        softBlue: '#DCEFFA',
+                        darkNavy: '#34495E',
+                        butterAccent: '#F7DC6F',
+                        blueDeep: '#5DADE2'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(52, 73, 94, 0.08)',
+                        'card': '0 15px 35px -5px rgba(168, 216, 240, 0.35)',
+                        'glow': '0 0 20px rgba(255, 241, 184, 0.8)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFEFA;
+            color: #34495E;
+            overflow-x: hidden;
+        }
+        
+        /* Dekorasi pola titik lembut */
+        .bg-dots {
+            background-image: radial-gradient(#A8D8F0 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi melayang lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFEFA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A8D8F0;
+            border-radius: 9999px;
+            border: 2px solid #FFFEFA;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7FB3D5;
+        }
+
+        /* Iframe container loading pulse */
+        .iframe-wrapper {
+            position: relative;
+            background-color: #DCEFFA;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        /* Penyelarasan nuansa Baby Blue & Butter Yellow pada media embed */
+        .media-palette-frame {
+            position: relative;
+            background: linear-gradient(135deg, rgba(168, 216, 240, 0.22), rgba(255, 241, 184, 0.24));
+        }
+
+        .media-palette-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(168, 216, 240, 0.14) 0%, rgba(255, 254, 250, 0.04) 50%, rgba(255, 241, 184, 0.16) 100%);
+            mix-blend-mode: multiply;
+            z-index: 2;
+        }
+
+        .media-palette-iframe {
+            filter: saturate(0.92) contrast(0.98) brightness(1.01);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-butterYellow selection:text-darkNavy">
+
+    <!-- ==================== 1. HEADER (KEPALA WEBSITE) ==================== -->
+    <header class="sticky top-0 z-50 bg-babyBlue/95 backdrop-blur-md border-b-2 border-white/60 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand & Logo Kreatif CareerSpace -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-2xl bg-butterYellow flex items-center justify-center shadow-sm border-2 border-white group-hover:rotate-6 transition-transform duration-300">
+                        <!-- Custom SVG Logo: Kompas & Roket Bintang Karier -->
+                        <svg class="w-7 h-7 text-darkNavy" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="18" cy="18" r="14" stroke="#34495E" stroke-width="2.5" fill="#FFFEFA"/>
+                            <path d="M23.5 12.5L19.8 19.8L12.5 23.5L16.2 16.2L23.5 12.5Z" fill="#5DADE2" stroke="#34495E" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="18" cy="18" r="2" fill="#FFF1B8" stroke="#34495E" stroke-width="1.5"/>
+                            <path d="M18 2V5M18 31V34M2 18H5M31 18H34" stroke="#34495E" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-darkNavy block leading-none">
+                            Career<span class="text-white drop-shadow-[0_1px_1px_rgba(52,73,94,0.4)]">Space</span>
+                        </span>
+                        <span class="text-xs font-semibold text-darkNavy/80 tracking-wide">Bimbingan & Konseling Karier</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1.5 bg-white/40 p-1.5 rounded-full border border-white/60">
+                    <a href="#beranda" class="nav-link px-4 py-2 rounded-full text-sm font-bold text-darkNavy hover:bg-butterYellow transition-all duration-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-house text-blueDeep"></i> Beranda
+                    </a>
+                    <a href="#media-pembelajaran" class="nav-link px-4 py-2 rounded-full text-sm font-bold text-darkNavy hover:bg-butterYellow transition-all duration-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group text-blueDeep"></i> Media Pembelajaran
+                    </a>
+                    <a href="#kelas-digital" class="nav-link px-4 py-2 rounded-full text-sm font-bold text-darkNavy hover:bg-butterYellow transition-all duration-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap text-blueDeep"></i> Kelas Digital
+                    </a>
+                    <a href="#bank-soal" class="nav-link px-4 py-2 rounded-full text-sm font-extrabold bg-butterYellow text-darkNavy shadow-sm hover:bg-butterAccent transition-all duration-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-clipboard-check"></i> Bank Soal
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="lg:hidden p-3 rounded-2xl bg-butterYellow text-darkNavy hover:bg-butterAccent transition shadow-sm focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-softWhite border-b-2 border-babyBlue px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-darkNavy hover:bg-softBlue transition">
+                <i class="fa-solid fa-house w-6 text-blueDeep"></i> Beranda
+            </a>
+            <a href="#media-pembelajaran" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-darkNavy hover:bg-softBlue transition">
+                <i class="fa-solid fa-layer-group w-6 text-blueDeep"></i> Media Pembelajaran (Video, E-Book, Infografis, Game)
+            </a>
+            <a href="#kelas-digital" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-darkNavy hover:bg-softBlue transition">
+                <i class="fa-solid fa-graduation-cap w-6 text-blueDeep"></i> Kelas Digital
+            </a>
+            <a href="#bank-soal" class="mobile-nav-link block px-4 py-3 rounded-xl font-extrabold bg-butterYellow text-darkNavy hover:bg-butterAccent transition">
+                <i class="fa-solid fa-clipboard-check w-6"></i> Bank Soal & Evaluasi
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER (PENGANTAR RAMAH PELAJAR) ==================== -->
+    <section id="beranda" class="relative pt-10 pb-14 md:pt-16 md:pb-20 bg-gradient-to-b from-softBlue/70 via-softWhite to-softWhite bg-dots overflow-hidden">
+        <!-- Elemen Dekoratif Melayang -->
+        <div class="hidden md:flex absolute top-12 left-10 w-16 h-16 rounded-3xl bg-butterYellow/90 border-2 border-white items-center justify-center shadow-soft animate-float">
+            <i class="fa-solid fa-rocket text-2xl text-darkNavy"></i>
+        </div>
+        <div class="hidden md:flex absolute bottom-12 right-12 w-16 h-16 rounded-full bg-babyBlue/80 border-2 border-white items-center justify-center shadow-soft animate-float-delayed">
+            <i class="fa-solid fa-lightbulb text-2xl text-darkNavy"></i>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-butterYellow border border-butterAccent text-darkNavy font-bold text-xs sm:text-sm mb-5 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-blueDeep animate-pulse"></span>
+                Ruang Eksplorasi Potensi & Masa Depan Pelajar
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-darkNavy leading-tight mb-5">
+                Kenali Dirimu, Temukan <span class="relative inline-block px-3 py-0.5 bg-butterYellow rounded-2xl border-2 border-babyBlue transform -rotate-1">Karier Impianmu!</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-darkNavy/80 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Selamat datang di <strong>CareerSpace</strong>! Belajar Bimbingan dan Konseling Karier kini makin seru lewat video animasi, e-book interaktif, infografis, game edukasi, kelas digital, dan latihan soal.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <a href="#media-pembelajaran" class="px-7 py-3.5 rounded-2xl bg-babyBlue hover:bg-blueDeep hover:text-white text-darkNavy font-extrabold text-base shadow-card transition-all duration-300 flex items-center gap-2 border-2 border-white">
+                    <i class="fa-solid fa-compass"></i> Mulai Jelajahi Media
+                </a>
+                <a href="#bank-soal" class="px-7 py-3.5 rounded-2xl bg-butterYellow hover:bg-butterAccent text-darkNavy font-extrabold text-base shadow-sm transition-all duration-300 flex items-center gap-2 border-2 border-white">
+                    <i class="fa-solid fa-star"></i> Uji Pemahamanmu
+                </a>
+            </div>
+
+            <!-- Shortcut Quick-Jump Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto mt-12">
+                <a href="#media-pembelajaran" class="p-4 rounded-2xl bg-white border-2 border-softBlue hover:border-babyBlue hover:-translate-y-1 transition-all shadow-sm text-center group">
+                    <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-softBlue group-hover:bg-butterYellow flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-layer-group text-darkNavy text-lg"></i>
+                    </div>
+                    <span class="text-sm font-extrabold text-darkNavy block">Media Belajar</span>
+                    <span class="text-[11px] font-semibold text-darkNavy/65 block mt-0.5">Video • E-Book • Infografis • Game</span>
+                </a>
+                <a href="#kelas-digital" class="p-4 rounded-2xl bg-white border-2 border-softBlue hover:border-babyBlue hover:-translate-y-1 transition-all shadow-sm text-center group">
+                    <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-softBlue group-hover:bg-butterYellow flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-laptop-file text-darkNavy text-lg"></i>
+                    </div>
+                    <span class="text-sm font-extrabold text-darkNavy block">Kelas Digital</span>
+                    <span class="text-[11px] font-semibold text-darkNavy/65 block mt-0.5">Ruang Belajar LMS</span>
+                </a>
+                <a href="#bank-soal" class="p-4 rounded-2xl bg-butterYellow/60 border-2 border-butterYellow hover:border-babyBlue hover:-translate-y-1 transition-all shadow-sm text-center group">
+                    <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-white group-hover:bg-babyBlue flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-trophy text-darkNavy text-lg"></i>
+                    </div>
+                    <span class="text-sm font-extrabold text-darkNavy block">Bank Soal</span>
+                    <span class="text-[11px] font-semibold text-darkNavy/65 block mt-0.5">Latihan & Evaluasi Diri</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. MAIN (BODY WEBSITE - MEDIA DIGITAL) ==================== -->
+    <main id="media-digital" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        
+        <!-- Judul Utama Bagian Main -->
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="inline-block px-4 py-1 rounded-full bg-softBlue text-darkNavy font-extrabold text-xs uppercase tracking-wider mb-2">
+                Pusat Pembelajaran Terpadu
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkNavy mb-3">
+                Media Digital
+            </h2>
+            <p class="text-darkNavy/75 text-sm sm:text-base">
+                Eksplorasi seluruh fitur belajar Bimbingan dan Konseling Karier mulai dari Media Pembelajaran interaktif, Kelas Digital, hingga Bank Soal langsung di halaman ini.
+            </p>
+        </div>
+
+        <!-- ==================== FITUR 1: MEDIA PEMBELAJARAN (GABUNGAN VIDEO, E-BOOK, INFOGRAFIS, GAME) ==================== -->
+        <section id="media-pembelajaran" class="scroll-mt-24 bg-white rounded-3xl p-5 sm:p-8 border-2 border-babyBlue shadow-card">
+            <!-- Header Fitur Media Pembelajaran -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-6 border-b-2 border-softBlue">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-babyBlue flex items-center justify-center text-darkNavy text-2xl shadow-sm border-2 border-butterYellow">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-butterYellow text-darkNavy font-extrabold text-xs">4 Media Terpadu</span>
+                            <span class="text-xs font-semibold text-darkNavy/60">Video • E-Book • Infografis • Game</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-darkNavy">Media Pembelajaran</h3>
+                        <p class="text-sm text-darkNavy/80 mt-1">
+                            Pilih salah satu tab media di bawah ini untuk menonton video animasi, membaca e-book interaktif, menjelajahi infografis, atau memainkan game edukasi karier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Media Pembelajaran -->
+            <div role="tablist" aria-label="Pilihan Media Pembelajaran" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 bg-softBlue/60 p-2.5 rounded-2xl mb-7 border border-softBlue">
+                <button type="button" role="tab" aria-selected="true" data-tab="tab-video" onclick="switchMediaTab('tab-video')" class="media-tab-btn active-tab px-4 py-3.5 rounded-xl font-display font-extrabold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-butterYellow text-darkNavy shadow-sm border-2 border-white">
+                    <i class="fa-solid fa-film text-blueDeep"></i>
+                    <span>Video Animasi</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="tab-ebook" onclick="switchMediaTab('tab-ebook')" class="media-tab-btn px-4 py-3.5 rounded-xl font-display font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white/80 text-darkNavy/80 hover:bg-white hover:text-darkNavy border-2 border-transparent">
+                    <i class="fa-solid fa-book-open text-blueDeep"></i>
+                    <span>E-Book Interaktif</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="tab-infografis" onclick="switchMediaTab('tab-infografis')" class="media-tab-btn px-4 py-3.5 rounded-xl font-display font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white/80 text-darkNavy/80 hover:bg-white hover:text-darkNavy border-2 border-transparent">
+                    <i class="fa-solid fa-chart-pie text-blueDeep"></i>
+                    <span>Infografis</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="tab-game" onclick="switchMediaTab('tab-game')" class="media-tab-btn px-4 py-3.5 rounded-xl font-display font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white/80 text-darkNavy/80 hover:bg-white hover:text-darkNavy border-2 border-transparent">
+                    <i class="fa-solid fa-gamepad text-blueDeep"></i>
+                    <span>Game Interaktif</span>
+                </button>
+            </div>
+
+            <!-- KONTEN TAB 1: VIDEO ANIMASI -->
+            <div id="tab-video" class="media-tab-panel space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-softWhite p-4 rounded-2xl border border-softBlue">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-babyBlue flex items-center justify-center text-darkNavy text-lg shrink-0">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-lg text-darkNavy">Video Animasi Bimbingan Karier</h4>
+                            <p class="text-xs sm:text-sm text-darkNavy/80">
+                                Tonton tayangan animasi edukatif untuk memahami pentingnya mengenal bakat, minat, dan langkah awal merancang masa depan langsung di halaman ini.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="playVideoDirect()" class="px-4 py-2.5 rounded-xl bg-butterYellow hover:bg-butterAccent active:scale-95 text-darkNavy font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-sm shrink-0 self-start sm:self-center border-2 border-babyBlue transition-all cursor-pointer">
+                        <i class="fa-solid fa-play-circle text-blueDeep text-base"></i> Putar Langsung
+                    </button>
+                </div>
+
+                <!-- Embed YouTube Responsive 16:9 -->
+                <div id="video-wrapper" class="iframe-wrapper relative aspect-video w-full max-w-4xl mx-auto rounded-3xl overflow-hidden border-4 border-babyBlue ring-4 ring-butterYellow/60 shadow-card bg-softBlue">
+                    <iframe
+                        id="iframe-video"
+                        class="w-full h-full border-0 block"
+                        width="560"
+                        height="315"
+                        src="https://www.youtube.com/embed/290QwZn3t1Q"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="max-w-4xl mx-auto flex items-center justify-center gap-2 bg-butterYellow/45 border border-butterAccent px-4 py-3 rounded-2xl text-xs sm:text-sm text-darkNavy/85 text-center">
+                    <i class="fa-solid fa-circle-play text-blueDeep"></i>
+                    <span>Klik tombol putar pada pemutar video di atas untuk menonton animasi langsung di dalam halaman <strong>CareerSpace</strong>.</span>
+                </div>
+            </div>
+
+            <!-- KONTEN TAB 2: E-BOOK INTERAKTIF -->
+            <div id="tab-ebook" class="media-tab-panel hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-softWhite p-4 rounded-2xl border border-softBlue">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-butterYellow flex items-center justify-center text-darkNavy text-lg shrink-0">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-lg text-darkNavy">E-Book Interaktif: Pengantar Bimbingan Karier</h4>
+                            <p class="text-xs sm:text-sm text-darkNavy/80">
+                                Baca buku digital interaktif yang membahas konsep dasar bimbingan karier, eksplorasi kepribadian, serta wawasan dunia pendidikan dan pekerjaan langsung di halaman ini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embed E-Book Interaktif (Langsung Terlihat Penuh & Menyatu Dengan Web) -->
+                <div id="container-ebook" class="iframe-wrapper media-palette-frame w-full rounded-3xl border-4 border-babyBlue ring-4 ring-butterYellow/60 shadow-inner bg-softBlue overflow-hidden">
+                    <iframe 
+                        id="iframe-ebook"
+                        src="https://cindyzahwamachiato.github.io/E-Book-Interaktif-Career-Space/" 
+                        title="E-Book Interaktif Pengantar Bimbingan Karier"
+                        class="media-palette-iframe w-full h-[1100px] sm:h-[1350px] lg:h-[1550px] border-0 block relative z-[1]"
+                        scrolling="no"
+                        onload="autoResizeIframe(this); applySameOriginPalette(this);"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 bg-butterYellow/40 px-4 py-3 rounded-2xl text-xs sm:text-sm text-darkNavy/85 text-center">
+                    <i class="fa-solid fa-lightbulb text-darkNavy"></i>
+                    <span>Gunakan kontrol navigasi di dalam E-Book di atas untuk membalik halaman dan membaca seluruh materi secara langsung.</span>
+                </div>
+            </div>
+
+            <!-- KONTEN TAB 3: INFOGRAFIS INTERAKTIF -->
+            <div id="tab-infografis" class="media-tab-panel hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-softWhite p-4 rounded-2xl border border-softBlue">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-babyBlue flex items-center justify-center text-darkNavy text-lg shrink-0">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-lg text-darkNavy">Infografis Interaktif</h4>
+                            <p class="text-xs sm:text-sm text-darkNavy/80">
+                                Jelajahi informasi karier secara visual! Klik elemen-elemen interaktif di dalam infografis untuk melihat detail tips dan jalur perencanaan karier langsung di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embed Infografis Interaktif (Langsung Terlihat Penuh & Menyatu Dengan Web) -->
+                <div id="container-infografis" class="iframe-wrapper media-palette-frame w-full rounded-3xl border-4 border-babyBlue ring-4 ring-butterYellow/60 shadow-inner bg-softBlue overflow-hidden">
+                    <iframe 
+                        id="iframe-infografis"
+                        src="https://cindyzahwamachiato.github.io/Infografis-Interaktif-Career-Space/" 
+                        title="Infografis Interaktif Bimbingan Karier"
+                        class="media-palette-iframe w-full h-[1650px] sm:h-[2100px] lg:h-[2450px] border-0 block relative z-[1]"
+                        scrolling="no"
+                        onload="autoResizeIframe(this); applySameOriginPalette(this);"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 bg-softBlue/50 px-4 py-3 rounded-2xl text-xs sm:text-sm text-darkNavy/85 text-center">
+                    <i class="fa-solid fa-hand-pointer text-blueDeep"></i>
+                    <span>Sentuh atau klik bagian interaktif pada infografis di atas untuk melihat penjelasan lengkapnya secara langsung.</span>
+                </div>
+            </div>
+
+            <!-- KONTEN TAB 4: GAME INTERAKTIF -->
+            <div id="tab-game" class="media-tab-panel hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-softWhite p-4 rounded-2xl border border-softBlue">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-butterYellow flex items-center justify-center text-darkNavy text-lg shrink-0">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-lg text-darkNavy">Game Interaktif Layanan BK Karier</h4>
+                            <p class="text-xs sm:text-sm text-darkNavy/80">
+                                Belajar sambil bermain! Uji ketangkasan dan pemahamanmu tentang layanan Bimbingan dan Konseling Karier melalui permainan interaktif langsung di halaman ini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embed Game Interaktif (Langsung Terlihat Penuh & Menyatu Dengan Web) -->
+                <div id="container-game" class="iframe-wrapper media-palette-frame w-full rounded-3xl border-4 border-babyBlue ring-4 ring-butterYellow/60 shadow-inner bg-softBlue overflow-hidden">
+                    <iframe 
+                        id="iframe-game"
+                        src="https://cindyzahwamachiato.github.io/Game-Interaktif-Career-Space/" 
+                        title="Game Interaktif Layanan Bimbingan dan Konseling Karier"
+                        class="media-palette-iframe w-full h-[900px] sm:h-[1080px] lg:h-[1200px] border-0 block relative z-[1]"
+                        scrolling="no"
+                        onload="autoResizeIframe(this); applySameOriginPalette(this);"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 bg-butterYellow/40 px-4 py-3 rounded-2xl text-xs sm:text-sm text-darkNavy/85 text-center">
+                    <i class="fa-solid fa-trophy text-darkNavy"></i>
+                    <span>Mainkan langsung permainan edukasi karier di atas tanpa perlu membuka halaman baru!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FITUR 2: KELAS DIGITAL ==================== -->
+        <section id="kelas-digital" class="scroll-mt-24 bg-white rounded-3xl p-5 sm:p-8 border-2 border-softBlue shadow-card transition-all hover:border-babyBlue">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-softBlue">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-babyBlue flex items-center justify-center text-darkNavy text-2xl shadow-sm border-2 border-butterYellow">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-butterYellow text-darkNavy font-extrabold text-xs">Ruang Belajar</span>
+                            <span class="text-xs font-semibold text-darkNavy/60">Learning Management System (LMS)</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-darkNavy">Kelas Digital CareerSpace</h3>
+                        <p class="text-sm text-darkNavy/80 mt-1">
+                            Akses ruang belajar digital terstruktur berisi modul pembelajaran, materi pendalaman, dan aktivitas bimbingan karier secara mandiri langsung di sini.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Embed Kelas Digital (LMS) -->
+            <div id="container-lms" class="iframe-wrapper media-palette-frame w-full rounded-3xl border-4 border-babyBlue ring-4 ring-butterYellow/60 shadow-inner bg-softBlue overflow-hidden">
+                <iframe 
+                    src="https://cindyzahwamachiato.github.io/Kelas-Digital-Career-Space/" 
+                    title="Kelas Digital LMS CareerSpace"
+                    class="media-palette-iframe w-full h-[1150px] sm:h-[1400px] lg:h-[1600px] border-0 block relative z-[1]"
+                    scrolling="no"
+                    onload="autoResizeIframe(this); applySameOriginPalette(this);"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="mt-4 flex items-center justify-center gap-2 bg-softBlue/50 px-4 py-3 rounded-2xl text-xs sm:text-sm text-darkNavy/85 text-center">
+                <i class="fa-solid fa-chalkboard-user text-blueDeep"></i>
+                <span>Jelajahi seluruh modul kelas digital secara langsung di dalam halaman <strong>CareerSpace</strong>.</span>
+            </div>
+        </section>
+
+        <!-- ==================== F. BANK SOAL INTERAKTIF ==================== -->
+        <section id="bank-soal" class="scroll-mt-24 bg-gradient-to-br from-softBlue/80 via-white to-butterYellow/40 rounded-3xl p-5 sm:p-8 md:p-10 border-2 border-babyBlue shadow-card">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b-2 border-white">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-butterYellow flex items-center justify-center text-darkNavy text-2xl shadow-sm border-2 border-white">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-babyBlue text-darkNavy font-extrabold text-xs">Evaluasi Diri</span>
+                            <span class="text-xs font-semibold text-darkNavy/70">Latihan & Evaluasi Mandiri</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-darkNavy">Bank Soal Bimbingan & Konseling Karier</h3>
+                        <p class="text-sm text-darkNavy/80 mt-1">
+                            Uji sejauh mana pemahamanmu tentang pengenalan diri, eksplorasi karier, dan perencanaan masa depan. Pilih jawaban yang paling tepat!
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white/90 px-4 py-2.5 rounded-2xl border border-babyBlue shadow-sm shrink-0 self-start md:self-center">
+                    <span class="text-xs font-bold text-darkNavy/70 block">Total Latihan</span>
+                    <span class="font-display font-extrabold text-lg text-darkNavy"><i class="fa-solid fa-list-ol text-blueDeep mr-1"></i> 10 Soal Pilihan Ganda</span>
+                </div>
+            </div>
+
+            <!-- Area Aplikasi Kuis Interaktif -->
+            <div id="quiz-container" class="max-w-3xl mx-auto">
+                <!-- Progress Bar & Indikator Nomor -->
+                <div id="quiz-header" class="mb-6">
+                    <div class="flex justify-between items-center text-sm font-extrabold text-darkNavy mb-2">
+                        <span id="question-counter" class="px-3.5 py-1 rounded-full bg-white border border-babyBlue shadow-sm">Soal 1 dari 10</span>
+                        <span id="live-score" class="px-3.5 py-1 rounded-full bg-butterYellow border border-butterAccent shadow-sm">Skor Sementara: 0</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white rounded-full overflow-hidden p-0.5 border border-babyBlue">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-babyBlue to-blueDeep rounded-full transition-all duration-500" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Pertanyaan -->
+                <div id="quiz-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-2 border-softBlue">
+                    <div class="mb-2">
+                        <span id="question-topic" class="inline-block px-3 py-1 rounded-lg bg-softBlue text-darkNavy font-bold text-xs">
+                            Topik: Pengenalan Diri
+                        </span>
+                    </div>
+                    <h4 id="question-text" class="font-display font-extrabold text-lg sm:text-xl text-darkNavy leading-relaxed mb-6">
+                        Memuat pertanyaan...
+                    </h4>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="options-list" class="space-y-3">
+                        <!-- Opsi di-render via JavaScript -->
+                    </div>
+
+                    <!-- Kotak Umpan Balik (Feedback) -->
+                    <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-lg mt-0.5"></div>
+                            <div>
+                                <h5 id="feedback-title" class="font-display font-extrabold text-base mb-1"></h5>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed text-darkNavy/90"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Soal -->
+                    <div class="mt-7 pt-5 border-t border-softBlue flex justify-between items-center">
+                        <span id="helper-hint" class="text-xs font-semibold text-darkNavy/60">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Pilih salah satu opsi untuk melihat pembahasan
+                        </span>
+                        <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-2xl bg-babyBlue text-darkNavy font-extrabold text-sm shadow-sm opacity-50 cursor-not-allowed transition-all duration-200 flex items-center gap-2">
+                            Soal Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Hasil Akhir Evaluasi (Tersembunyi hingga selesai) -->
+                <div id="result-card" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-card border-2 border-butterYellow text-center">
+                    <div id="result-badge" class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-butterYellow border-4 border-babyBlue flex items-center justify-center text-4xl text-darkNavy shadow-soft animate-float">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <span class="px-4 py-1 rounded-full bg-softBlue text-darkNavy font-extrabold text-xs uppercase tracking-wider">
+                        Hasil Evaluasi Pembelajaran
+                    </span>
+                    <h4 id="result-title" class="font-display font-extrabold text-2xl sm:text-3xl text-darkNavy mt-3 mb-2">
+                        Luar Biasa!
+                    </h4>
+                    <p id="result-message" class="text-darkNavy/80 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                        Kamu telah menyelesaikan seluruh latihan soal Bimbingan dan Konseling Karier.
+                    </p>
+
+                    <!-- Ringkasan Skor -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto mb-8">
+                        <div class="p-4 rounded-2xl bg-butterYellow/60 border border-butterAccent">
+                            <span class="text-xs font-bold text-darkNavy/70 block">Nilai Akhir</span>
+                            <span id="final-score" class="font-display font-extrabold text-2xl sm:text-3xl text-darkNavy">100</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-xs font-bold text-emerald-700 block">Benar</span>
+                            <span id="final-correct" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-700">10</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                            <span class="text-xs font-bold text-rose-700 block">Salah</span>
+                            <span id="final-wrong" class="font-display font-extrabold text-2xl sm:text-3xl text-rose-700">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Rekap Jawaban -->
+                    <div class="text-left bg-softWhite rounded-2xl p-4 sm:p-5 border border-softBlue mb-7 max-h-64 overflow-y-auto">
+                        <h5 class="font-display font-extrabold text-sm text-darkNavy mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-blueDeep"></i> Ringkasan Jawabanmu:
+                        </h5>
+                        <div id="review-list" class="space-y-2 text-xs sm:text-sm">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="restartQuiz()" class="px-7 py-3.5 rounded-2xl bg-butterYellow hover:bg-butterAccent text-darkNavy font-extrabold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2 border-2 border-babyBlue">
+                            <i class="fa-solid fa-rotate-right"></i> Ulangi Latihan Soal
+                        </button>
+                        <a href="#beranda" class="px-7 py-3.5 rounded-2xl bg-softBlue hover:bg-babyBlue text-darkNavy font-extrabold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-up"></i> Kembali ke Atas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 3. FOOTER (KAKI WEBSITE) ==================== -->
+    <footer class="bg-babyBlue border-t-4 border-butterYellow mt-16 text-darkNavy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Kolom 1: Brand & Tentang CareerSpace -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-butterYellow flex items-center justify-center border-2 border-white shadow-sm">
+                            <svg class="w-6 h-6 text-darkNavy" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="18" r="14" stroke="#34495E" stroke-width="2.5" fill="#FFFEFA"/>
+                                <path d="M23.5 12.5L19.8 19.8L12.5 23.5L16.2 16.2L23.5 12.5Z" fill="#5DADE2" stroke="#34495E" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="18" cy="18" r="2" fill="#FFF1B8" stroke="#34495E" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-darkNavy">
+                            Career<span class="text-white drop-shadow-[0_1px_1px_rgba(52,73,94,0.4)]">Space</span>
+                        </span>
+                    </div>
+
+                    <div class="bg-white/65 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-white">
+                        <h3 class="font-display font-extrabold text-lg text-darkNavy mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles text-blueDeep"></i> Tentang CareerSpace
+                        </h3>
+                        <p class="text-sm sm:text-base text-darkNavy/90 leading-relaxed">
+                            CareerSpace merupakan website pembelajaran digital berbasis Bimbingan dan Konseling Karier yang dirancang untuk membantu peserta didik mengenali potensi diri, memperoleh informasi karier, mengeksplorasi berbagai pilihan masa depan, dan menyusun perencanaan karier.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Informasi Kontak & Media Sosial -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white/65 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-white">
+                        <h3 class="font-display font-extrabold text-lg text-darkNavy mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-blueDeep"></i> Informasi Kontak
+                        </h3>
+                        <ul class="space-y-3">
+                            <!-- Email -->
+                            <li>
+                                <a href="mailto:careerspace@gmail.com" class="flex items-center gap-3.5 p-3 rounded-2xl bg-softWhite hover:bg-butterYellow transition-all duration-200 group border border-softBlue">
+                                    <div class="w-10 h-10 rounded-xl bg-babyBlue group-hover:bg-white flex items-center justify-center text-darkNavy transition-colors shrink-0">
+                                        <i class="fa-solid fa-envelope text-lg"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <span class="text-xs font-bold text-darkNavy/60 block">Email Resmi</span>
+                                        <span class="font-bold text-sm sm:text-base text-darkNavy truncate block">careerspace@gmail.com</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <!-- Instagram -->
+                            <li>
+                                <a href="https://instagram.com/careerspace.future" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3 rounded-2xl bg-softWhite hover:bg-butterYellow transition-all duration-200 group border border-softBlue">
+                                    <div class="w-10 h-10 rounded-xl bg-babyBlue group-hover:bg-white flex items-center justify-center text-darkNavy transition-colors shrink-0">
+                                        <i class="fa-brands fa-instagram text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold text-darkNavy/60 block">Instagram</span>
+                                        <span class="font-bold text-sm sm:text-base text-darkNavy">@careerspace.future</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <!-- Twitter / X -->
+                            <li>
+                                <a href="https://x.com/careerspace.future" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3 rounded-2xl bg-softWhite hover:bg-butterYellow transition-all duration-200 group border border-softBlue">
+                                    <div class="w-10 h-10 rounded-xl bg-babyBlue group-hover:bg-white flex items-center justify-center text-darkNavy transition-colors shrink-0">
+                                        <i class="fa-brands fa-x-twitter text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold text-darkNavy/60 block">Twitter / X</span>
+                                        <span class="font-bold text-sm sm:text-base text-darkNavy">@careerspace.future</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="mt-10 pt-6 border-t border-white/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm font-semibold text-darkNavy/80">
+                <p>&copy; 2025 <strong>CareerSpace</strong> — Media Pembelajaran Bimbingan dan Konseling Karier.</p>
+                <p class="flex items-center gap-1.5">
+                    Dibuat dengan semangat eksplorasi masa depan pelajar <span class="inline-block px-2 py-0.5 rounded-md bg-butterYellow text-darkNavy font-extrabold">✨ Future Ready</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast (Pengganti alert jika diperlukan) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-darkNavy text-softWhite px-5 py-3.5 rounded-2xl shadow-xl border-2 border-butterYellow flex items-center gap-3 text-sm font-semibold">
+            <i class="fa-solid fa-circle-info text-butterYellow text-lg"></i>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        // 1. Logika Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // 2. Logika Tab Media Pembelajaran (Video, E-Book, Infografis, Game)
+        function switchMediaTab(tabId) {
+            const tabButtons = document.querySelectorAll('.media-tab-btn');
+            const tabPanels = document.querySelectorAll('.media-tab-panel');
+
+            tabButtons.forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabId;
+                btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+                if (isTarget) {
+                    btn.classList.remove('bg-white/80', 'text-darkNavy/80', 'font-bold', 'border-transparent');
+                    btn.classList.add('bg-butterYellow', 'text-darkNavy', 'font-extrabold', 'shadow-sm', 'border-white');
+                } else {
+                    btn.classList.remove('bg-butterYellow', 'font-extrabold', 'shadow-sm', 'border-white');
+                    btn.classList.add('bg-white/80', 'text-darkNavy/80', 'font-bold', 'border-transparent');
+                }
+            });
+
+            tabPanels.forEach(panel => {
+                if (panel.id === tabId) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function openMediaTab(tabId) {
+            switchMediaTab(tabId);
+            const mediaSection = document.getElementById('media-pembelajaran');
+            if (mediaSection) {
+                mediaSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fungsi Tombol Putar Langsung pada Video Animasi
+        function playVideoDirect() {
+            const iframeVideo = document.getElementById('iframe-video');
+            const videoWrapper = document.getElementById('video-wrapper');
+
+            if (iframeVideo) {
+                iframeVideo.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframeVideo.src = "https://www.youtube.com/embed/290QwZn3t1Q?autoplay=1";
+            }
+
+            if (videoWrapper) {
+                videoWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast('Memutar Video Animasi langsung di CareerSpace...');
+        }
+
+        // Penyesuaian tinggi otomatis apabila konten iframe dapat diakses
+        function autoResizeIframe(iframe) {
+            try {
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                if (doc && doc.body) {
+                    const contentHeight = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+                    if (contentHeight > 400) {
+                        iframe.style.height = contentHeight + 'px';
+                        if (iframe.parentElement) {
+                            iframe.parentElement.style.minHeight = contentHeight + 'px';
+                        }
+                    }
+                }
+            } catch (e) {
+                // Cross-origin iframe tetap menggunakan tinggi luas default yang menyatu dengan halaman
+            }
+        }
+
+        // Menyelaraskan tema Baby Blue & Butter Yellow jika dokumen iframe berada pada origin yang sama
+        function applySameOriginPalette(iframe) {
+            try {
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                if (!doc || !doc.head) return;
+
+                if (!doc.getElementById('careerspace-palette-override')) {
+                    const styleTag = doc.createElement('style');
+                    styleTag.id = 'careerspace-palette-override';
+                    styleTag.textContent = `
+                        :root {
+                            --primary: #A8D8F0;
+                            --accent: #FFF1B8;
+                            --bg-main: #FFFEFA;
+                            --bg-soft: #DCEFFA;
+                            --text-main: #34495E;
+                        }
+                        body {
+                            background-color: #FFFEFA !important;
+                            color: #34495E !important;
+                        }
+                    `;
+                    doc.head.appendChild(styleTag);
+                }
+            } catch (e) {
+                // Diblokir oleh Same-Origin Policy untuk domain eksternal; tetap memakai bingkai & tint Baby Blue + Butter Yellow
+            }
+        }
+
+        // 3. Fitur Layar Penuh (Fullscreen) untuk Media Embed
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+
+        function toggleFullscreen(containerId) {
+            const elem = document.getElementById(containerId);
+            if (!elem) return;
+
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(() => {
+                        showToast("Browser membatasi mode layar penuh. Silakan klik tombol 'Buka Media'.");
+                    });
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else {
+                    showToast("Perangkat tidak mendukung layar penuh langsung. Gunakan tombol 'Buka Media'.");
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // 3. Data & Logika Bank Soal Bimbingan dan Konseling Karier
+        const quizData = [
+            {
+                topic: "Konsep Dasar Bimbingan Karier",
+                question: "Apa tujuan utama dari layanan Bimbingan dan Konseling Karier bagi peserta didik di sekolah?",
+                options: [
+                    "Menentukan satu-satunya pekerjaan yang wajib dipilih siswa setelah lulus",
+                    "Membantu siswa mengenali potensi diri, mengeksplorasi informasi karier, dan merencanakan masa depan secara mandiri",
+                    "Menggantikan peran orang tua dalam membiayai pendidikan tinggi siswa",
+                    "Mengarahkan seluruh siswa agar memilih jurusan yang paling populer saat ini"
+                ],
+                correct: 1,
+                explanation: "Bimbingan dan Konseling Karier bertujuan memfasilitasi peserta didik agar mampu memahami potensi dirinya, mengenal dunia pendidikan/kerja, serta mengambil keputusan karier secara mandiri dan bertanggung jawab."
+            },
+            {
+                topic: "Pemahaman Diri (Self-Knowledge)",
+                question: "Langkah pertama dan paling mendasar sebelum seseorang menentukan pilihan jurusan kuliah atau bidang pekerjaan adalah...",
+                options: [
+                    "Mengikuti pilihan mayoritas teman dekat di kelas",
+                    "Mengenali minat, bakat, nilai-nilai pribadi, serta kepribadian diri sendiri",
+                    "Memilih bidang pekerjaan dengan gaji tertinggi tanpa melihat kemampuan",
+                    "Menunggu sampai mendekati hari kelulusan sekolah"
+                ],
+                correct: 1,
+                explanation: "Pemahaman diri (minat, bakat, kepribadian, dan nilai kehidupan) adalah fondasi utama perencanaan karier agar pilihan masa depan selaras dengan potensi yang dimiliki."
+            },
+            {
+                topic: "Teori Tipe Kepribadian Karier (RIASEC)",
+                question: "Menurut teori karier John Holland (RIASEC), tipe kepribadian 'Artistic' cenderung menyukai aktivitas yang berkaitan dengan...",
+                options: [
+                    "Pengolahan data angka, pembukuan, dan aturan administratif yang terstruktur",
+                    "Kreativitas, ekspresi diri, desain, musik, penulisan, atau seni visual",
+                    "Perbaikan mesin, perakitan alat, dan pekerjaan teknis di luar ruangan",
+                    "Memimpin organisasi, bernegosiasi bisnis, dan memengaruhi orang lain"
+                ],
+                correct: 1,
+                explanation: "Tipe Artistic menonjol dalam imajinasi, estetika, dan ekspresi kreatif sehingga cocok dengan bidang desain, seni, media kreatif, dan penulisan."
+            },
+            {
+                topic: "Perbedaan Bakat dan Minat",
+                question: "Manakah pernyataan yang paling tepat mengenai perbedaan antara 'bakat' dan 'minat' dalam pengembangan karier?",
+                options: [
+                    "Bakat dan minat memiliki arti yang sama persis dan tidak dapat dikembangkan",
+                    "Minat adalah ketertarikan atau rasa suka terhadap suatu aktivitas, sedangkan bakat adalah kemampuan potensial alami yang memudahkan seseorang menguasai keterampilan",
+                    "Bakat hanya dimiliki oleh seniman, sedangkan minat dimiliki oleh semua pelajar",
+                    "Minat tidak memengaruhi motivasi belajar seseorang"
+                ],
+                correct: 1,
+                explanation: "Minat merupakan dorongan rasa suka/ketertarikan, sedangkan bakat adalah kapasitas atau potensi alami. Kombinasi keduanya yang diasah lewat latihan akan menghasilkan prestasi optimal."
+            },
+            {
+                topic: "Eksplorasi Informasi Karier",
+                question: "Mengapa peserta didik perlu mengeksplorasi berbagai informasi karier sejak dini?",
+                options: [
+                    "Agar memiliki wawasan luas tentang ragam profesi, kualifikasi pendidikan, dan prospek perubahan dunia kerja",
+                    "Supaya bisa berganti-ganti cita-cita setiap hari tanpa rencana",
+                    "Karena semua profesi di masa depan tidak membutuhkan keterampilan khusus",
+                    "Agar tidak perlu belajar mata pelajaran di sekolah"
+                ],
+                correct: 0,
+                explanation: "Eksplorasi informasi karier membuka wawasan mengenai syarat pendidikan, keterampilan yang dibutuhkan, serta peluang profesi baru di era digital."
+            },
+            {
+                topic: "Perencanaan Karier (Career Planning)",
+                question: "Dalam menyusun tujuan karier menggunakan metode SMART, huruf 'M' (Measurable) berarti tujuan karier harus...",
+                options: [
+                    "Mudah diubah kapan saja tanpa komitmen",
+                    "Terukur progres dan indikator pencapaiannya secara jelas",
+                    "Meniru standar keberhasilan orang lain sepenuhnya",
+                    "Rahasia dan tidak boleh dikonsultasikan dengan guru BK"
+                ],
+                correct: 1,
+                explanation: "SMART terdiri dari Specific, Measurable (terukur), Achievable, Relevant, dan Time-bound. Tujuan yang terukur memudahkan kita mengevaluasi perkembangan belajar."
+            },
+            {
+                topic: "Keterampilan Abad 21",
+                question: "Selain nilai akademik, keterampilan lunak (soft skills) apa yang sangat dibutuhkan di dunia kerja masa depan?",
+                options: [
+                    "Kemampuan bekerja sendiri tanpa mau menerima masukan tim",
+                    "Komunikasi efektif, kolaborasi, berpikir kritis, kreativitas, dan adaptabilitas",
+                    "Menghindari penggunaan teknologi digital dalam bekerja",
+                    "Hanya menghafal teori tanpa kemampuan memecahkan masalah"
+                ],
+                correct: 1,
+                explanation: "Kompetensi 4C (Critical Thinking, Creativity, Collaboration, Communication) serta kemampuan beradaptasi sangat dicari di berbagai bidang karier modern."
+            },
+            {
+                topic: "Pengambilan Keputusan Karier",
+                question: "Ketika pilihan studi lanjutmu berbeda dengan harapan orang tua, sikap terbaik dalam konseling karier adalah...",
+                options: [
+                    "Memendamnya sendiri dan menolak berdiskusi dengan siapa pun",
+                    "Berdiskusi secara terbuka dengan orang tua disertai data potensi diri, rencana studi, dan berkonsultasi dengan guru BK",
+                    "Memilih jurusan secara acak tanpa pertimbangan",
+                    "Mengikuti keinginan teman agar tidak merasa sendirian"
+                ],
+                correct: 1,
+                explanation: "Komunikasi asertif dengan orang tua yang didukung informasi objektif dan pendampingan guru BK membantu menemukan titik temu terbaik bagi masa depan siswa."
+            },
+            {
+                topic: "Tipe Kepribadian Sosial (Social)",
+                question: "Peserta didik yang senang membantu orang lain, komunikatif, sabar mengajar, dan peduli pada kesejahteraan sesama umumnya memiliki kecenderungan tipe karier...",
+                options: [
+                    "Conventional (Konvensional)",
+                    "Social (Sosial) seperti pendidik, konselor, psikolog, atau tenaga kesehatan",
+                    "Realistic (Realistis) seperti teknisi mesin berat",
+                    "Investigative murni di laboratorium tanpa interaksi manusia"
+                ],
+                correct: 1,
+                explanation: "Tipe Social menyukai interaksi interpersonal, empati, membimbing, dan melayani masyarakat, seperti profesi guru, konselor, dokter, perawat, dan pekerja sosial."
+            },
+            {
+                topic: "Sikap Belajar Sepanjang Hayat",
+                question: "Apa makna penting dari konsep 'Lifelong Learning' (belajar sepanjang hayat) dalam perjalanan karier seseorang?",
+                options: [
+                    "Proses belajar berhenti total setelah mendapatkan ijazah kelulusan",
+                    "Kesediaan untuk terus memperbarui pengetahuan dan keterampilan seiring perkembangan zaman dan teknologi",
+                    "Hanya belajar ketika akan menghadapi ujian sekolah saja",
+                    "Mengulang jenjang pendidikan yang sama berkali-kali"
+                ],
+                correct: 1,
+                explanation: "Dunia karier terus berkembang dinamis. Sikap belajar sepanjang hayat membuat individu tetap relevan, tangguh, dan siap menghadapi peluang baru."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answeredCurrent = false;
+        let userAnswersHistory = [];
+
+        const questionCounterEl = document.getElementById('question-counter');
+        const liveScoreEl = document.getElementById('live-score');
+        const progressBarEl = document.getElementById('progress-bar');
+        const questionTopicEl = document.getElementById('question-topic');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsListEl = document.getElementById('options-list');
+        const feedbackBoxEl = document.getElementById('feedback-box');
+        const feedbackIconEl = document.getElementById('feedback-icon');
+        const feedbackTitleEl = document.getElementById('feedback-title');
+        const feedbackExplanationEl = document.getElementById('feedback-explanation');
+        const nextBtnEl = document.getElementById('next-btn');
+        const helperHintEl = document.getElementById('helper-hint');
+
+        const quizHeaderEl = document.getElementById('quiz-header');
+        const quizCardEl = document.getElementById('quiz-card');
+        const resultCardEl = document.getElementById('result-card');
+
+        // Render Pertanyaan Aktif
+        function loadQuestion() {
+            answeredCurrent = false;
+            const currentData = quizData[currentQuestionIndex];
+            const total = quizData.length;
+
+            // Update Progress & Header
+            questionCounterEl.textContent = `Soal ${currentQuestionIndex + 1} dari ${total}`;
+            liveScoreEl.textContent = `Skor Sementara: ${score}`;
+            const progressPercent = ((currentQuestionIndex + 1) / total) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            // Update Teks Soal
+            questionTopicEl.textContent = `Topik: ${currentData.topic}`;
+            questionTextEl.textContent = `${currentQuestionIndex + 1}. ${currentData.question}`;
+
+            // Reset Feedback & Tombol Next
+            feedbackBoxEl.classList.add('hidden');
+            nextBtnEl.disabled = true;
+            nextBtnEl.classList.add('opacity-50', 'cursor-not-allowed');
+            nextBtnEl.classList.remove('hover:bg-blueDeep', 'hover:text-white');
+            nextBtnEl.innerHTML = currentQuestionIndex === total - 1 
+                ? `Lihat Hasil Akhir <i class="fa-solid fa-flag-checkered"></i>` 
+                : `Soal Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+            helperHintEl.classList.remove('hidden');
+
+            // Render Opsi Jawaban
+            optionsListEl.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            currentData.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-softBlue bg-softWhite hover:bg-butterYellow/50 hover:border-babyBlue transition-all duration-200 flex items-center gap-3.5 group focus:outline-none';
+                btn.onclick = () => selectAnswer(index, btn);
+
+                btn.innerHTML = `
+                    <span class="option-letter w-9 h-9 rounded-xl bg-white border border-babyBlue group-hover:bg-butterYellow font-display font-extrabold text-sm text-darkNavy flex items-center justify-center shrink-0 transition-colors">
+                        ${optionLetters[index]}
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold text-darkNavy leading-snug">${optionText}</span>
+                `;
+                optionsListEl.appendChild(btn);
+            });
+        }
+
+        // Logika Pemilihan Jawaban & Umpan Balik Instan
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const currentData = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentData.correct;
+            const allButtons = optionsListEl.querySelectorAll('.option-btn');
+
+            // Nonaktifkan semua tombol opsi & beri penanda warna
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-butterYellow/50', 'hover:border-babyBlue');
+                const letterBadge = btn.querySelector('.option-letter');
+
+                if (idx === currentData.correct) {
+                    btn.classList.remove('border-softBlue', 'bg-softWhite');
+                    btn.classList.add('border-emerald-400', 'bg-emerald-50');
+                    letterBadge.classList.remove('bg-white', 'border-babyBlue');
+                    letterBadge.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                    letterBadge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-softBlue', 'bg-softWhite');
+                    btn.classList.add('border-rose-400', 'bg-rose-50');
+                    letterBadge.classList.remove('bg-white', 'border-babyBlue');
+                    letterBadge.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                    letterBadge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Hitung Skor & Simpan Riwayat
+            if (isCorrect) {
+                score += 10;
+                correctCount++;
+                feedbackBoxEl.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/90 transition-all duration-300';
+                feedbackIconEl.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 text-lg mt-0.5';
+                feedbackIconEl.innerHTML = '<i class="fa-solid fa-face-smile-beam"></i>';
+                feedbackTitleEl.className = 'font-display font-extrabold text-base text-emerald-800 mb-1';
+                feedbackTitleEl.textContent = 'Tepat Sekali! (+10 Poin)';
+            } else {
+                wrongCount++;
+                feedbackBoxEl.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 border-amber-300 bg-butterYellow/70 transition-all duration-300';
+                feedbackIconEl.className = 'w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-lg mt-0.5';
+                feedbackIconEl.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+                feedbackTitleEl.className = 'font-display font-extrabold text-base text-darkNavy mb-1';
+                feedbackTitleEl.textContent = 'Kurang Tepat, Yuk Simak Pembahasannya!';
+            }
+
+            userAnswersHistory.push({
+                number: currentQuestionIndex + 1,
+                question: currentData.question,
+                isCorrect: isCorrect,
+                correctAnswerText: currentData.options[currentData.correct]
+            });
+
+            liveScoreEl.textContent = `Skor Sementara: ${score}`;
+            feedbackExplanationEl.textContent = currentData.explanation;
+            feedbackBoxEl.classList.remove('hidden');
+
+            // Aktifkan tombol lanjut
+            helperHintEl.classList.add('hidden');
+            nextBtnEl.disabled = false;
+            nextBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtnEl.classList.add('hover:bg-blueDeep', 'hover:text-white', 'cursor-pointer');
+        }
+
+        // Lanjut ke Soal Berikutnya atau Tampilkan Skor Akhir
+        function nextQuestion() {
+            if (!answeredCurrent) return;
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        // Tampilkan Hasil Akhir Evaluasi
+        function showFinalResults() {
+            quizHeaderEl.classList.add('hidden');
+            quizCardEl.classList.add('hidden');
+            resultCardEl.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const resultTitleEl = document.getElementById('result-title');
+            const resultMessageEl = document.getElementById('result-message');
+            const resultBadgeEl = document.getElementById('result-badge');
+
+            if (score >= 80) {
+                resultTitleEl.textContent = 'Hebat! Kamu Siap Merancang Masa Depan!';
+                resultMessageEl.textContent = 'Pemahamanmu tentang Bimbingan dan Konseling Karier sangat baik. Terus gali potensimu dan wujudkan cita-citamu!';
+                resultBadgeEl.innerHTML = '<i class="fa-solid fa-trophy text-amber-500"></i>';
+            } else if (score >= 60) {
+                resultTitleEl.textContent = 'Bagus! Terus Tingkatkan Pemahamanmu!';
+                resultMessageEl.textContent = 'Kamu sudah memahami konsep dasar perencanaan karier dengan cukup baik. Coba pelajari kembali E-Book dan Infografis di atas agar semakin mantap!';
+                resultBadgeEl.innerHTML = '<i class="fa-solid fa-medal text-blueDeep"></i>';
+            } else {
+                resultTitleEl.textContent = 'Tetap Semangat Eksplorasi!';
+                resultMessageEl.textContent = 'Jangan berkecil hati! Yuk tonton kembali Video Animasi, baca E-Book Interaktif, dan mainkan Game Karier di CareerSpace lalu coba latihan lagi.';
+                resultBadgeEl.innerHTML = '<i class="fa-solid fa-rocket text-darkNavy"></i>';
+            }
+
+            // Render Rekap Jawaban
+            const reviewListEl = document.getElementById('review-list');
+            reviewListEl.innerHTML = '';
+            userAnswersHistory.forEach(item => {
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} flex items-start gap-2.5`;
+                row.innerHTML = `
+                    <span class="mt-0.5 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                        <i class="fa-solid ${item.isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                    </span>
+                    <div>
+                        <p class="font-bold text-darkNavy">Soal ${item.number}: ${item.question}</p>
+                        <p class="text-darkNavy/75 mt-0.5">Jawaban Benar: <span class="font-semibold text-darkNavy">${item.correctAnswerText}</span></p>
+                    </div>
+                `;
+                reviewListEl.appendChild(row);
+            });
+        }
+
+        // Ulangi Kuis
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            userAnswersHistory = [];
+
+            resultCardEl.classList.add('hidden');
+            quizHeaderEl.classList.remove('hidden');
+            quizCardEl.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Inisialisasi kuis saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
